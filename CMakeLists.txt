@@ -57,6 +57,10 @@ set(SDL_SHARED ON)
 set(SDL_STATIC OFF)
 include("${CMAKE_SOURCE_DIR}/lib/SDL.cmake")
 
+set(IMGUI_VERSION "")
+set(IMGUI_CHECKSUM "")
+include("${CMAKE_SOURCE_DIR}/lib/imgui.cmake")
+
 add_library(Engine SHARED)
 add_library(Psychosis::Engine ALIAS Engine)
 
@@ -107,8 +111,13 @@ file(GLOB_RECURSE EDITOR_SOURCE_FILES "${CMAKE_SOURCE_DIR}/src/Editor/*.cpp")
 target_sources(Editor PRIVATE ${EDITOR_SOURCE_FILES})
 target_link_libraries(
 		Editor
-		PRIVATE Engine
-		PRIVATE SDL3::SDL3
+
+		PRIVATE
+		Engine
+		SDL3::SDL3
+		ImGui::ImGui
+		ImGui::Backends::SDL3
+		ImGui::Backends::OpenGL3
 )
 
 message(STATUS "")
@@ -119,4 +128,5 @@ message(STATUS "Build Type: ${CMAKE_BUILD_TYPE}")
 message(STATUS "")
 message(STATUS "spdlog version:\t${SPDLOG_VERSION}")
 message(STATUS "SDL version:\t\t${SDL_VERSION}")
+message(STATUS "imgui version:\t${IMGUI_VERSION}")
 message(STATUS "")
