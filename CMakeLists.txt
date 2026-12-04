@@ -105,7 +105,11 @@ set_target_properties(
 file(GLOB_RECURSE EDITOR_SOURCE_FILES "${CMAKE_SOURCE_DIR}/src/Editor/*.cpp")
 
 target_sources(Editor PRIVATE ${EDITOR_SOURCE_FILES})
-target_link_libraries(Editor PRIVATE Engine)
+target_link_libraries(
+		Editor
+		PRIVATE Engine
+		PRIVATE SDL3::SDL3
+)
 
 message(STATUS "")
 message(STATUS "Psychosis Engine")

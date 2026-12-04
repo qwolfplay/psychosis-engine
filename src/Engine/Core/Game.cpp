@@ -14,7 +14,17 @@ namespace Psychosis
 {
 Game* Game::s_Instance = nullptr;
 
-Game::~Game() { }
+Game::~Game() {
+    if (!m_SdlWindow) {
+        m_Logger->Error("~Game() was called but SDL_Window is NULL. Check if Game::m_SdlWindow is valid.");
+    } else {
+        SDL_DestroyWindow(m_SdlWindow);
+    }
+
+    delete m_Logger;
+
+    SDL_Quit();
+}
 
 Game::Game() {
     if (s_Instance != nullptr) {
