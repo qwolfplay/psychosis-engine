@@ -53,7 +53,7 @@ if (NOT TARGET spdlog::spdlog)
 		else ()
 			FetchContent_Declare(
 					spdlog
-					URL "https://github.com/gabime/spdlog/archive/refs/tags/${SDL_VERSION}.tar.gz"
+					URL "https://github.com/gabime/spdlog/archive/refs/tags/${SPDLOG_VERSION}.tar.gz"
 					URL_HASH "SHA256=${SPDLOG_CHECKSUM}"
 			)
 		endif ()
