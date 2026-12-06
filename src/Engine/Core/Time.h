@@ -1,9 +1,11 @@
-//
-// Created by wolfplay on 12/1/26.
-//
+/*
+ * This file is a part of Psychosis Engine and is distributed under the GNU Affero General Public License.
+ *
+ * Copyright (c) 2026 Psychosis Development Team. All right reserved
+ */
 
-#ifndef PSYCHOSIS_ENGINE_TIME_H
-#define PSYCHOSIS_ENGINE_TIME_H
+#pragma once
+
 #include <chrono>
 
 namespace Psychosis
@@ -23,5 +25,3 @@ private:
 };
 
 } // namespace Psychosis
-
-#endif // PSYCHOSIS_ENGINE_TIME_H

@@ -1,11 +1,14 @@
 /*
  * This file is a part of Psychosis Engine and is distributed under the GNU Affero General Public License.
  *
- * Copyright (c) 2026 Psychosis Engine Developement Team. All rights reserved.
+ * Copyright (c) 2026 Psychosis Development Team. All right reserved
  */
 
-#include "Psychosis/Core/Game.h"
+#include "Editor.h"
 
 int main(int argc, char* argv[]) {
-    Psychosis::Game game{};
+    Psychosis::Editor::Editor editor{};
+    editor.Run();
+
+    return 0;
 }
