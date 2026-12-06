@@ -1,22 +1,45 @@
-//
-// Created by wolfplay on 12/4/26.
-//
+/*
+ * This file is a part of Psychosis Engine and is distributed under the GNU Affero General Public License.
+ *
+ * Copyright (c) 2026 Psychosis Development Team. All right reserved
+ */
 
-#ifndef PSYCHOSIS_ENGINE_EDITOR_H
-#define PSYCHOSIS_ENGINE_EDITOR_H
+#pragma once
 
+
+#include "Logger/Logger.h"
 #include "SDL3/SDL.h"
 
-namespace Psychosis
+namespace Psychosis::Editor
 {
-namespace Editor
+class Editor
 {
-    class Editor
-    {
-        SDL_Window *m_SdlWindow;
-    };
+    static Editor* s_Instance;
+    Logger*        m_Logger;
 
-} // namespace Editor
-} // namespace Psychosis
+    SDL_Window*   m_SdlWindow = nullptr;
+    SDL_GLContext m_GlContext = nullptr;
 
-#endif // PSYCHOSIS_ENGINE_EDITOR_H
+    bool m_shouldRun = false;
+
+    void Boot();
+
+    void Shutdown();
+
+public:
+    Editor();
+
+    ~Editor();
+
+    void Run();
+
+    void Quit();
+
+    static Editor* GetInstance();
+
+    Editor(Editor&) = delete;
+
+    void operator=(const Editor&) = delete;
+};
+
+} // namespace Psychosis::Editor
