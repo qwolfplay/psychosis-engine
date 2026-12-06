@@ -1,0 +1,34 @@
+/*
+ * This file is a part of Psychosis Engine and is distributed under the GNU Affero General Public License.
+ *
+ * Copyright (c) 2026 Psychosis Development Team. All right reserved
+ */
+
+#pragma once
+
+#include "SDL3/SDL_events.h"
+#include "SDL3/SDL_video.h"
+#include "imgui.h"
+
+namespace Psychosis::Editor
+{
+
+class UI
+{
+    static UI* s_Instance;
+
+    ImGuiContext* m_ImGuiContext;
+
+public:
+    UI(SDL_Window* sdlWindow, SDL_GLContext glContext, float mainScale);
+
+    void ProcessSDLEvent(SDL_Event* sdlEvent) const;
+
+    void Render() const;
+
+    void Draw() const;
+
+    ~UI();
+};
+
+} // namespace Psychosis::Editor

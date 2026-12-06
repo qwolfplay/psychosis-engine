@@ -6,9 +6,10 @@
 
 #pragma once
 
+#include "SDL3/SDL.h"
 
 #include "Logger/Logger.h"
-#include "SDL3/SDL.h"
+#include "UI/UI.h"
 
 namespace Psychosis::Editor
 {
@@ -21,6 +22,8 @@ class Editor
     SDL_GLContext m_GlContext = nullptr;
 
     bool m_shouldRun = false;
+
+    UI* m_UI;
 
     void Boot();
 

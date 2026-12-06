@@ -8,6 +8,7 @@
 
 #include <iostream>
 
+#include "SDL3/SDL_opengl.h"
 #include "imgui.h"
 #include "spdlog/async.h"
 
@@ -90,6 +91,8 @@ Editor::Editor() {
     assert(m_SdlWindow != nullptr);
     assert(m_GlContext != nullptr);
 
+    m_UI = new UI(m_SdlWindow, m_GlContext, SDL_GetDisplayContentScale(SDL_GetPrimaryDisplay()));
+
     s_Instance = this;
 }
 
@@ -106,6 +109,38 @@ Editor::~Editor() {
 
     delete m_Logger;
 }
+
+void Editor::Run() {
+    m_shouldRun = true;
+
+    do {
+        SDL_Event sdlEvent;
+
+        while (SDL_PollEvent(&sdlEvent)) {
+            m_UI->ProcessSDLEvent(&sdlEvent);
+
+            if (sdlEvent.type == SDL_EVENT_QUIT) {
+                m_shouldRun = false;
+            }
+            if (sdlEvent.type == SDL_EVENT_WINDOW_CLOSE_REQUESTED &&
+                sdlEvent.window.windowID == SDL_GetWindowID(m_SdlWindow)) {
+                m_shouldRun = false;
+            }
+        }
+
+        m_UI->Render();
+
+        glViewport(
+            0, 0, static_cast<int>(ImGui::GetIO().DisplaySize.x), static_cast<int>(ImGui::GetIO().DisplaySize.y));
+        glClearColor(0.09f, 0.09f, 0.09f, 1.0f);
+        glClear(GL_COLOR_BUFFER_BIT);
+
+        m_UI->Draw();
+
+        SDL_GL_SwapWindow(m_SdlWindow);
+    } while (m_shouldRun);
+}
+
 
 void Editor::Quit() {
     m_shouldRun = false;
