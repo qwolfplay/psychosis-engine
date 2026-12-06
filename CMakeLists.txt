@@ -1,5 +1,7 @@
 cmake_minimum_required(VERSION 4.2)
 
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 set(ENGINE_VERSION_MAJOR "0")
 set(ENGINE_VERSION_MINOR "0")
 set(ENGINE_VERSION_PATCH "0")
@@ -48,18 +50,24 @@ set(FETCHCONTENT_UPDATE_DISCONNECTED ON)
 
 set(SPDLOG_VERSION "1.17.0")
 set(SPDLOG_CHECKSUM "d8862955c6d74e5846b3f580b1605d2428b11d97a410d86e2fb13e857cd3a744")
+
+set(SPDLOG_FMT_EXTERNAL ON)
 include("${CMAKE_SOURCE_DIR}/lib/spdlog.cmake")
 
 set(SDL_VERSION "release-3.4.16")
 set(SDL_CHECKSUM "c2ee715e42ec520c4d11fd8d249ef1d2b2baf4ad31148b72b3b000276c0b3633")
 
-set(SDL_SHARED ON)
-set(SDL_STATIC OFF)
+set(SDL_SHARED OFF)
+set(SDL_STATIC ON)
 include("${CMAKE_SOURCE_DIR}/lib/SDL.cmake")
 
-set(IMGUI_VERSION "")
-set(IMGUI_CHECKSUM "")
+set(IMGUI_VERSION "") # TODO
+set(IMGUI_CHECKSUM "") # TODO
 include("${CMAKE_SOURCE_DIR}/lib/imgui.cmake")
+
+set(FMT_VERSION "")
+set(FMT_CHECKSUM "")
+include("${CMAKE_SOURCE_DIR}/lib/fmt.cmake")
 
 add_library(Engine SHARED)
 add_library(Psychosis::Engine ALIAS Engine)
@@ -114,6 +122,7 @@ target_link_libraries(
 
 		PRIVATE
 		Engine
+		fmt::fmt
 		SDL3::SDL3
 		ImGui::ImGui
 		ImGui::Backends::SDL3
@@ -129,4 +138,5 @@ message(STATUS "")
 message(STATUS "spdlog version:\t${SPDLOG_VERSION}")
 message(STATUS "SDL version:\t\t${SDL_VERSION}")
 message(STATUS "imgui version:\t${IMGUI_VERSION}")
+message(STATUS "fmt version:\t\t${FMT_VERSION}")
 message(STATUS "")
