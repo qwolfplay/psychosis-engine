@@ -8,13 +8,22 @@
 
 #include "imgui.h"
 
-namespace Psychosis::Editor::UI::Panels
+#define BEGIN(Node) if (ImGui::Node) {
+#define END(Node)                                                                                                      \
+    ImGui::Node();                                                                                                     \
+    }
+
+namespace Psychosis::Editor::UIPanels
 {
 inline void SceneTree() {
+    ImGui::Begin("Scene Tree");
     using namespace ImGui;
 
-    Begin("Scene Tree");
+    BEGIN(TreeNode("Scene"))
+            BEGIN(TreeNode("Player"))
+            END(TreePop)
+        END(TreePop)
 
-    End();
+            ImGui::End();
 }
 } // namespace Psychosis::Editor::UI::Panels
