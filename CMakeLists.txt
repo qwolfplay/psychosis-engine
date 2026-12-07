@@ -1,7 +1,5 @@
 cmake_minimum_required(VERSION 4.2)
 
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
-
 set(ENGINE_VERSION_MAJOR "0")
 set(ENGINE_VERSION_MINOR "0")
 set(ENGINE_VERSION_PATCH "0")
@@ -48,9 +46,12 @@ set(CMAKE_POSITION_INDEPENDENT_CODE TRUE)
 set(FETCHCONTENT_BASE_DIR "${CMAKE_BINARY_DIR}/.deps_cache")
 set(FETCHCONTENT_UPDATE_DISCONNECTED ON)
 
+set(FMT_VERSION "") # TODO
+set(FMT_CHECKSUM "") # TODO
+include("${CMAKE_SOURCE_DIR}/lib/fmt.cmake")
+
 set(SPDLOG_VERSION "1.17.0")
 set(SPDLOG_CHECKSUM "d8862955c6d74e5846b3f580b1605d2428b11d97a410d86e2fb13e857cd3a744")
-
 set(SPDLOG_FMT_EXTERNAL ON)
 include("${CMAKE_SOURCE_DIR}/lib/spdlog.cmake")
 
@@ -64,10 +65,6 @@ include("${CMAKE_SOURCE_DIR}/lib/SDL.cmake")
 set(IMGUI_VERSION "") # TODO
 set(IMGUI_CHECKSUM "") # TODO
 include("${CMAKE_SOURCE_DIR}/lib/imgui.cmake")
-
-set(FMT_VERSION "")
-set(FMT_CHECKSUM "")
-include("${CMAKE_SOURCE_DIR}/lib/fmt.cmake")
 
 add_library(Engine SHARED)
 add_library(Psychosis::Engine ALIAS Engine)
@@ -83,7 +80,8 @@ set_target_properties(
 if (NOT WIN32 AND NOT CMAKE_BUILD_TYPE STREQUAL "Debug")
 	set_target_properties(
 			Engine PROPERTIES
-			SUFFIX ".so.${CMAKE_PROJECT_VERSION}")
+			SUFFIX ".so.${CMAKE_PROJECT_VERSION}"
+	)
 endif ()
 
 file(GLOB_RECURSE ENGINE_SOURCE_FILES "${CMAKE_SOURCE_DIR}/src/Engine/*.cpp")
@@ -127,6 +125,10 @@ target_link_libraries(
 		ImGui::ImGui
 		ImGui::Backends::SDL3
 		ImGui::Backends::OpenGL3
+)
+target_include_directories(
+		Editor
+		PRIVATE "${CMAKE_SOURCE_DIR}/src/Editor"
 )
 
 message(STATUS "")
