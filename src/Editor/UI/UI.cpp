@@ -1,13 +1,14 @@
 /*
  * This file is a part of Psychosis Engine and is distributed under the GNU Affero General Public License.
  *
- * Copyright (c) 2026 Psychosis Development Team. All right reserved
+ * Copyright (c) 2026 Psychosis Engine Development Team. All right reserved
  */
 
 #include "UI.h"
 
 #include <imgui_impl_opengl3.h>
 #include <imgui_impl_sdl3.h>
+#include <imgui_internal.h>
 
 #include "Editor.h"
 #include "Panels/Inspector.h"
@@ -15,10 +16,39 @@
 
 namespace Psychosis::Editor
 {
+void UI::PrepareDockSpace() {
+    using namespace ImGui;
+
+    SetCurrentContext(m_ImGuiContext);
+    ImGuiID dockspace = GetID("EditorDockspace");
+
+    if (DockBuilderGetNode(dockspace) != nullptr) {
+        return;
+    }
+
+    DockBuilderRemoveNode(dockspace);
+    DockBuilderAddNode(dockspace, ImGuiDockNodeFlags_DockSpace);
+    DockBuilderSetNodeSize(dockspace, GetMainViewport()->WorkSize);
+
+    ImGuiID mainDock = dockspace, rightDock, bottomDock, leftDock;
+
+    DockBuilderSplitNode(mainDock, ImGuiDir_Right, 0.25f, &rightDock, &mainDock);
+    DockBuilderSplitNode(mainDock, ImGuiDir_Down, 0.25f, &bottomDock, &mainDock);
+    DockBuilderSplitNode(mainDock, ImGuiDir_Left, 0.25f, &leftDock, &mainDock);
+
+    DockBuilderDockWindow("Inspector", rightDock);
+    DockBuilderDockWindow("Hello, world!", bottomDock);
+    DockBuilderDockWindow("Scene Tree", leftDock);
+
+    DockBuilderFinish(dockspace);
+
+    m_Dockspace = dockspace;
+}
+
 UI::UI(SDL_Window* sdlWindow, SDL_GLContext glContext, float mainScale) {
     IMGUI_CHECKVERSION();
 
-    m_ImGuiContext = ImGui::CreateContext();
+    m_ImGuiContext             = ImGui::CreateContext();
     ImGui::GetIO().ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard | ImGuiConfigFlags_DockingEnable;
     ImGui::GetIO().IniFilename = NULL;
 
@@ -34,19 +64,18 @@ UI::UI(SDL_Window* sdlWindow, SDL_GLContext glContext, float mainScale) {
     ImGui_ImplOpenGL3_Init();
 }
 
-void UI::ProcessSDLEvent(SDL_Event* sdlEvent) const {
+void UI::ProcessSDLEvent(SDL_Event* sdlEvent) {
     ImGui::SetCurrentContext(m_ImGuiContext);
 
     ImGui_ImplSDL3_ProcessEvent(sdlEvent);
 }
-void UI::Render() const {
+
+void UI::Render() {
     ImGui::SetCurrentContext(m_ImGuiContext);
 
     ImGui_ImplOpenGL3_NewFrame();
     ImGui_ImplSDL3_NewFrame();
     ImGui::NewFrame();
-
-    ImGui::DockSpaceOverViewport();
 
     bool   showWindow = true;
     ImVec4 color      = ImVec4(0.45f, 0.55f, 0.60f, 1.00f);
@@ -77,10 +106,12 @@ void UI::Render() const {
             EndMainMenuBar();
         }
 
+        PrepareDockSpace();
+        DockSpaceOverViewport(m_Dockspace, GetMainViewport(), ImGuiDockNodeFlags_PassthruCentralNode);
+
         ImGui::ShowDemoWindow();
 
         ImGui::Begin("Hello, world!"); // Create a window called "Hello, world!" and append into it.
-
 
         ImGui::Text("This is some useful text."); // Display some text (you can use a format strings too)
         ImGui::Checkbox("Another Window", &showWindow);
@@ -88,16 +119,17 @@ void UI::Render() const {
         ImGui::SliderFloat("float", &f, 0.0f, 1.0f);      // Edit 1 float using a slider from 0.0f to 1.0f
         ImGui::ColorEdit3("clear color", (float*)&color); // Edit 3 floats representing a color
 
-        if (ImGui::Button(
-                "Button")) // Buttons return true when clicked (most widgets return true when edited/activated)
+        if (ImGui::Button("Button"))
+            // Buttons return true when clicked (most widgets return true when edited/activated)
             counter++;
         ImGui::SameLine();
         ImGui::Text("counter = %d", counter);
 
         ImGui::Text(
-            "Application average %.3f ms/frame (%.1f FPS)",
-            1000.0f / ImGui::GetIO().Framerate,
-            ImGui::GetIO().Framerate);
+                    "Application average %.3f ms/frame (%.1f FPS)",
+                    1000.0f / ImGui::GetIO().Framerate,
+                    ImGui::GetIO().Framerate
+                   );
         ImGui::End();
 
         UIPanels::SceneTree();
@@ -109,7 +141,7 @@ void UI::Render() const {
     ImGui::Render();
 }
 
-void UI::Draw() const {
+void UI::Draw() {
     ImGui::SetCurrentContext(m_ImGuiContext);
 
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());

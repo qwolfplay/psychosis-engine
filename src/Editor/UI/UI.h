@@ -1,7 +1,7 @@
 /*
  * This file is a part of Psychosis Engine and is distributed under the GNU Affero General Public License.
  *
- * Copyright (c) 2026 Psychosis Development Team. All right reserved
+ * Copyright (c) 2026 Psychosis Engine Development Team. All right reserved
  */
 
 #pragma once
@@ -10,23 +10,27 @@
 #include "SDL3/SDL_video.h"
 #include "imgui.h"
 
+#define EDITOR_DOCKSPACE "EditorDockspace"
+
 namespace Psychosis::Editor
 {
-
 class UI
 {
     static UI* s_Instance;
 
     ImGuiContext* m_ImGuiContext;
+    ImGuiID       m_Dockspace;
+
+    void PrepareDockSpace();
 
 public:
     UI(SDL_Window* sdlWindow, SDL_GLContext glContext, float mainScale);
 
-    void ProcessSDLEvent(SDL_Event* sdlEvent) const;
+    void ProcessSDLEvent(SDL_Event* sdlEvent);
 
-    void Render() const;
+    void Render();
 
-    void Draw() const;
+    void Draw();
 
     ~UI();
 };
