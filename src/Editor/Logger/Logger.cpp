@@ -1,7 +1,7 @@
 /*
  * This file is a part of Psychosis Engine and is distributed under the GNU Affero General Public License.
  *
- * Copyright (c) 2026 Psychosis Development Team. All right reserved
+ * Copyright (c) 2026 Psychosis Engine Development Team. All right reserved
  */
 
 #include "Logger.h"
@@ -85,6 +85,10 @@ spdlog::level::level_enum Logger::GetLoggingLevel() const {
 
 void Logger::AddSink(const spdlog::sink_ptr& sinkPtr) const {
     m_AsyncLogger->sinks().push_back(sinkPtr);
+}
+
+void Logger::MakeDefault() const {
+    spdlog::set_default_logger(m_AsyncLogger);
 }
 
 void Logger::Trace(const std::string& message) const {

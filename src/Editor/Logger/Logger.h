@@ -1,7 +1,7 @@
 /*
  * This file is a part of Psychosis Engine and is distributed under the GNU Affero General Public License.
  *
- * Copyright (c) 2026 Psychosis Development Team. All right reserved
+ * Copyright (c) 2026 Psychosis Engine Development Team. All right reserved
  */
 
 // TODO: Make Psychosis::Logger be importable from the Psychosis::Enginge targer from public headers
@@ -32,6 +32,8 @@ public:
     [[nodiscard]] spdlog::level::level_enum GetLoggingLevel() const;
 
     void AddSink(const spdlog::sink_ptr& sinkPtr) const;
+
+    void MakeDefault() const;
 
     void Trace(const std::string& message) const;
     void Debug(const std::string& message) const;

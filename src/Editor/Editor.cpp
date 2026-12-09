@@ -1,7 +1,7 @@
 /*
  * This file is a part of Psychosis Engine and is distributed under the GNU Affero General Public License.
  *
- * Copyright (c) 2026 Psychosis Development Team. All right reserved
+ * Copyright (c) 2026 Psychosis Engine Development Team. All right reserved
  */
 
 #include "Editor.h"
@@ -85,6 +85,7 @@ Editor::Editor() {
 
     spdlog::init_thread_pool(10240, 2);
     m_Logger = new Logger("Editor");
+    m_Logger->MakeDefault();
 
     Boot();
 
