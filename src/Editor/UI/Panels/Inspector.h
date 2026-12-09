@@ -13,37 +13,121 @@
 
 namespace Psychosis::Editor::UIPanels
 {
-    inline void Component(const char *name) {
-        using namespace ImGui;
+inline float x = 21;
+inline float y = 21;
+inline float z = 21;
 
-        std::string x, y, z;
+inline uint8_t i = 0;
 
-        const auto width = (GetContentRegionAvail().x - GetStyle().ItemSpacing.x * 2.0f) / 3.0f;
+inline void transform() {
+    // TODO: Make the compent list modular
+    using namespace ImGui;
 
-        if (CollapsingHeader(name)) {
-            SetNextItemWidth(width);
-            InputText("X", &x); SameLine();
-            SetNextItemWidth(width);
-            InputText("Y", &y); SameLine();
-            SetNextItemWidth(width);
-            InputText("Z", &z);
+    if (CollapsingHeader(fmt::format("Transform {}", i).c_str())) {
+        // Position
+        if (BeginTable("PositionTable", 4, ImGuiTableFlags_SizingStretchSame)) {
+            TableNextColumn();
+            Text("Position");
+
+            TableNextColumn();
+            AlignTextToFramePadding();
+            Text("X");
+            SameLine();
+            SetNextItemWidth(-FLT_MIN);
+            InputFloat("##X", &x);
+
+            TableNextColumn();
+            AlignTextToFramePadding();
+            Text("Y");
+            SameLine();
+            SetNextItemWidth(-FLT_MIN);
+            InputFloat("##Y", &y);
+
+            TableNextColumn();
+            AlignTextToFramePadding();
+            Text("Z");
+            SameLine();
+            SetNextItemWidth(-FLT_MIN);
+            InputFloat("##Z", &z);
+
+            EndTable();
+        }
+
+        // Rotation
+        if (BeginTable("RotationTable", 4, ImGuiTableFlags_SizingStretchSame)) {
+            TableNextColumn();
+            Text("Rotation");
+
+            TableNextColumn();
+            AlignTextToFramePadding();
+            Text("X");
+            SameLine();
+            SetNextItemWidth(-FLT_MIN);
+            InputFloat("##X", &x);
+
+            TableNextColumn();
+            AlignTextToFramePadding();
+            Text("Y");
+            SameLine();
+            SetNextItemWidth(-FLT_MIN);
+            InputFloat("##Y", &y);
+
+            TableNextColumn();
+            AlignTextToFramePadding();
+            Text("Z");
+            SameLine();
+            SetNextItemWidth(-FLT_MIN);
+            InputFloat("##Z", &z);
+
+            EndTable();
+        }
+
+        // Scale
+        if (BeginTable("ScaleTable", 4, ImGuiTableFlags_SizingStretchSame)) {
+            TableNextColumn();
+            Text("Scale");
+
+            TableNextColumn();
+            AlignTextToFramePadding();
+            Text("X");
+            SameLine();
+            SetNextItemWidth(-FLT_MIN);
+            InputFloat("##X", &x);
+
+            TableNextColumn();
+            AlignTextToFramePadding();
+            Text("Y");
+            SameLine();
+            SetNextItemWidth(-FLT_MIN);
+            InputFloat("##Y", &y);
+
+            TableNextColumn();
+            AlignTextToFramePadding();
+            Text("Z");
+            SameLine();
+            SetNextItemWidth(-FLT_MIN);
+            InputFloat("##Z", &z);
+
+            EndTable();
         }
     }
+}
 
-    inline void Inspector() {
-        using namespace ImGui;
+inline void Inspector() {
+    using namespace ImGui;
 
-        bool enabled = true;
-        std::string label;
+    bool        enabled = true;
+    std::string label;
 
-        Begin("Inspector");
-            Checkbox("##Label", &enabled); SameLine();
-            InputText("##Enabled", &label);
-            SeparatorText("Components");
+    Begin("Inspector");
+    Checkbox("##Label", &enabled);
+    SameLine();
+    InputText("##Enabled", &label);
+    SeparatorText("Components");
 
-            for (int i = 0; i < 5; i++) {
-                Component(fmt::format("Transform [{}]", i).c_str());
-            }
-        End();
+    for (i = 0; i < 5; i++) {
+        transform();
     }
+    End();
+}
 } // namespace Psychosis::Editor::UIPanels

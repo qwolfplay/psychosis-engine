@@ -6,6 +6,8 @@
 
 #pragma once
 
+#include <spdlog/spdlog.h>
+
 #include "imgui.h"
 
 #include "ImGuiHelper.h"
@@ -15,6 +17,10 @@ namespace Psychosis::Editor::UIPanels
 inline void SceneTree() {
     using namespace ImGui;
     Begin("Scene Tree");
+
+    if (Button("New")) {
+        spdlog::debug("New object button clicked");
+    }
 
     BEGIN(TreeNode("Player"))
             BEGIN(TreeNode("Camera")) END(TreePop)
