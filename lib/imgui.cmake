@@ -79,6 +79,7 @@ if (NOT TARGET ImGui::ImGui)
 			"${IMGUI_DIR}/imgui_draw.cpp"
 			"${IMGUI_DIR}/imgui_tables.cpp"
 			"${IMGUI_DIR}/imgui_widgets.cpp"
+			"${IMGUI_DIR}/misc/cpp/imgui_stdlib.cpp"
 
 			PUBLIC
 			FILE_SET HEADERS
@@ -86,6 +87,8 @@ if (NOT TARGET ImGui::ImGui)
 			FILES
 			"${IMGUI_DIR}/imgui.h"
 	)
+
+	target_include_directories(ImGui PUBLIC "${IMGUI_DIR}/misc/cpp")
 
 	add_library(ImGui::ImGui ALIAS ImGui)
 

@@ -1,29 +1,28 @@
 /*
  * This file is a part of Psychosis Engine and is distributed under the GNU Affero General Public License.
  *
- * Copyright (c) 2026 Psychosis Development Team. All right reserved
+ * Copyright (c) 2026 Psychosis Engine Development Team. All right reserved
  */
 
 #pragma once
 
 #include "imgui.h"
 
-#define BEGIN(Node) if (ImGui::Node) {
-#define END(Node)                                                                                                      \
-    ImGui::Node();                                                                                                     \
-    }
+#include "ImGuiHelper.h"
 
 namespace Psychosis::Editor::UIPanels
 {
 inline void SceneTree() {
-    ImGui::Begin("Scene Tree");
     using namespace ImGui;
+    Begin("Scene Tree");
 
-    BEGIN(TreeNode("Scene"))
-            BEGIN(TreeNode("Player"))
+    BEGIN(TreeNode("Player"))
+            BEGIN(TreeNode("Camera")) END(TreePop)
+            BEGIN(TreeNode("Character"))
+                BEGIN(TreeNode("Weapon")) END(TreePop)
             END(TreePop)
         END(TreePop)
 
-            ImGui::End();
+    End();
 }
-} // namespace Psychosis::Editor::UI::Panels
+} // namespace Psychosis::Editor::UIPanels

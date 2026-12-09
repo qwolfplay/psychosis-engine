@@ -121,13 +121,16 @@ target_link_libraries(
 		PRIVATE
 		Engine
 		fmt::fmt
+		spdlog::spdlog
 		SDL3::SDL3
 		ImGui::ImGui
 		ImGui::Backends::SDL3
 		ImGui::Backends::OpenGL3
 )
+
 target_include_directories(
 		Editor
+
 		PRIVATE "${CMAKE_SOURCE_DIR}/src/Editor"
 )
 
