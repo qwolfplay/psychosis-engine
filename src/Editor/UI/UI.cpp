@@ -9,6 +9,7 @@
 #include <imgui_impl_opengl3.h>
 #include <imgui_impl_sdl3.h>
 #include <imgui_internal.h>
+#include <spdlog/spdlog.h>
 
 #include "Editor.h"
 #include "Panels/Inspector.h"
@@ -86,6 +87,8 @@ void UI::Render() {
         static float f       = 0.0f;
         static int   counter = 0;
 
+        static bool quitModalOpen = false;
+
         if (ImGui::BeginMainMenuBar()) {
             if (BeginMenu("File")) {
                 MenuItem("New project");
@@ -99,8 +102,11 @@ void UI::Render() {
                 Separator();
 
                 if (MenuItem("Quit")) {
-                    Editor::GetInstance()->Quit();
+                    spdlog::debug("Hit");
+                    // OpenPopup("Confirm quit");
+                    quitModalOpen = true;
                 }
+
                 EndMenu();
             }
             EndMainMenuBar();
@@ -109,9 +115,30 @@ void UI::Render() {
         PrepareDockSpace();
         DockSpaceOverViewport(m_Dockspace, GetMainViewport(), ImGuiDockNodeFlags_PassthruCentralNode);
 
+        if (quitModalOpen) {
+            OpenPopup("Confirm quit");
+            quitModalOpen = false;
+        }
+
+        SetNextWindowPos(GetMainViewport()->GetCenter(), ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
+        if (BeginPopupModal("Confirm quit", nullptr, ImGuiWindowFlags_NoDocking | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoMove)) {
+            Text("Are you sure you want to quit?");
+            Separator();
+            if (Button("Quit", ImVec2(120, 0))) {
+                Editor::GetInstance()->Quit();
+            }
+            SameLine();
+            if (Button("Cancel", ImVec2(120, 0))) {
+                CloseCurrentPopup();
+            }
+            SetItemDefaultFocus();
+
+            EndPopup();
+        }
+
         ImGui::ShowDemoWindow();
 
-        ImGui::Begin("Hello, world!"); // Create a window called "Hello, world!" and append into it.
+        ImGui::Begin("Hello, world!");
 
         ImGui::Text("This is some useful text."); // Display some text (you can use a format strings too)
         ImGui::Checkbox("Another Window", &showWindow);
