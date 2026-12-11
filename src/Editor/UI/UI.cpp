@@ -39,12 +39,21 @@ void UI::PrepareDockSpace() {
     DockBuilderSplitNode(mainDock, ImGuiDir_Left, 0.25f, &leftDock, &mainDock);
 
     DockBuilderDockWindow("Inspector", rightDock);
-    DockBuilderDockWindow("Hello, world!", bottomDock);
+    DockBuilderDockWindow("Log", bottomDock);
     DockBuilderDockWindow("Scene Tree", leftDock);
 
     DockBuilderFinish(dockspace);
 
     m_Dockspace = dockspace;
+}
+
+void UI::LoadFont(std::string filePath) {
+    const auto start = std::chrono::steady_clock::now();
+    ImGui::GetIO().Fonts->AddFontFromFileTTF(filePath.c_str());
+    auto end = std::chrono::steady_clock::now();
+
+    auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
+    spdlog::debug(fmt::format("Font loaded: {} (took {}us)", filePath, ms));
 }
 
 UI::UI(SDL_Window* sdlWindow, SDL_GLContext glContext, float mainScale) {
@@ -53,6 +62,10 @@ UI::UI(SDL_Window* sdlWindow, SDL_GLContext glContext, float mainScale) {
     m_ImGuiContext             = ImGui::CreateContext();
     ImGui::GetIO().ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard | ImGuiConfigFlags_DockingEnable;
     ImGui::GetIO().IniFilename = nullptr;
+
+    spdlog::info("Loading fonts");
+    LoadFont("assets/fonts/JetBrainsMono-Regular.ttf");
+    LoadFont("assets/fonts/Phosphor.ttf");
 
     ImGuiStyle style = ImGui::GetStyle();
     ImGui::StyleColorsDark();
@@ -90,7 +103,7 @@ void UI::Render() {
 
         static bool quitModalOpen = false;
 
-        if (ImGui::BeginMainMenuBar()) {
+        if (BeginMainMenuBar()) {
             if (BeginMenu("File")) {
                 MenuItem("New project");
                 MenuItem("Open project");
@@ -122,7 +135,11 @@ void UI::Render() {
         }
 
         SetNextWindowPos(GetMainViewport()->GetCenter(), ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
-        if (BeginPopupModal("Confirm quit", nullptr, ImGuiWindowFlags_NoDocking | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoMove)) {
+        if (BeginPopupModal(
+                            "Confirm quit",
+                            nullptr,
+                            ImGuiWindowFlags_NoDocking | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoMove
+                           )) {
             Text("Are you sure you want to quit?");
             Separator();
             if (Button("Quit", ImVec2(120, 0))) {
@@ -137,28 +154,30 @@ void UI::Render() {
             EndPopup();
         }
 
-        ImGui::ShowDemoWindow();
+        ShowDemoWindow();
 
-        ImGui::Begin("Hello, world!");
-
-        ImGui::Text("This is some useful text."); // Display some text (you can use a format strings too)
-        ImGui::Checkbox("Another Window", &showWindow);
-
-        ImGui::SliderFloat("float", &f, 0.0f, 1.0f);      // Edit 1 float using a slider from 0.0f to 1.0f
-        ImGui::ColorEdit3("clear color", (float*)&color); // Edit 3 floats representing a color
-
-        if (ImGui::Button("Button"))
-            // Buttons return true when clicked (most widgets return true when edited/activated)
-            counter++;
-        ImGui::SameLine();
-        ImGui::Text("counter = %d", counter);
-
-        ImGui::Text(
-                    "Application average %.3f ms/frame (%.1f FPS)",
-                    1000.0f / ImGui::GetIO().Framerate,
-                    ImGui::GetIO().Framerate
-                   );
-        ImGui::End();
+        // {
+        //     Begin("Hello, world!");
+        //
+        //     Text("This is some useful text."); // Display some text (you can use a format strings too)
+        //     Checkbox("Another Window", &showWindow);
+        //
+        //     SliderFloat("float", &f, 0.0f, 1.0f);      // Edit 1 float using a slider from 0.0f to 1.0f
+        //     ColorEdit3("clear color", (float*)&color); // Edit 3 floats representing a color
+        //
+        //     if (Button("Button"))
+        //         // Buttons return true when clicked (most widgets return true when edited/activated)
+        //         counter++;
+        //     SameLine();
+        //     Text("counter = %d", counter);
+        //
+        //     Text(
+        //          "Application average %.3f ms/frame (%.1f FPS)",
+        //          1000.0f / GetIO().Framerate,
+        //          GetIO().Framerate
+        //         );
+        //     End();
+        // }
 
         UIPanels::SceneTree();
         UIPanels::Inspector();

@@ -6,6 +6,8 @@
 
 #pragma once
 
+#include <string>
+
 #include "SDL3/SDL_events.h"
 #include "SDL3/SDL_video.h"
 #include "imgui.h"
@@ -22,6 +24,8 @@ class UI
     ImGuiID       m_Dockspace;
 
     void PrepareDockSpace();
+
+    void LoadFont(std::string filePath);
 
 public:
     UI(SDL_Window* sdlWindow, SDL_GLContext glContext, float mainScale);

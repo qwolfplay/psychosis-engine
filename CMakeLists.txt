@@ -43,6 +43,16 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED TRUE)
 set(CMAKE_POSITION_INDEPENDENT_CODE TRUE)
 
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY
+	"${CMAKE_BINARY_DIR}/dist/$<CONFIG>"
+)
+
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY
+	"${CMAKE_BINARY_DIR}/dist/$<CONFIG>"
+)
+
+include("${CMAKE_SOURCE_DIR}/cmake/CopyAssets.cmake")
+
 set(FETCHCONTENT_BASE_DIR "${CMAKE_BINARY_DIR}/.deps_cache")
 set(FETCHCONTENT_UPDATE_DISCONNECTED ON)
 
@@ -133,6 +143,8 @@ target_include_directories(
 
 		PRIVATE "${CMAKE_SOURCE_DIR}/src/Editor"
 )
+
+copy_assets(Editor)
 
 message(STATUS "")
 message(STATUS "Psychosis Engine")
