@@ -13,6 +13,7 @@
 
 #include "Editor.h"
 #include "Panels/Inspector.h"
+#include "Panels/Log.h"
 #include "Panels/SceneTree.h"
 
 namespace Psychosis::Editor
@@ -51,7 +52,7 @@ UI::UI(SDL_Window* sdlWindow, SDL_GLContext glContext, float mainScale) {
 
     m_ImGuiContext             = ImGui::CreateContext();
     ImGui::GetIO().ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard | ImGuiConfigFlags_DockingEnable;
-    ImGui::GetIO().IniFilename = NULL;
+    ImGui::GetIO().IniFilename = nullptr;
 
     ImGuiStyle style = ImGui::GetStyle();
     ImGui::StyleColorsDark();
@@ -161,6 +162,7 @@ void UI::Render() {
 
         UIPanels::SceneTree();
         UIPanels::Inspector();
+        UIPanels::Log();
     }
 
     ImGui_ImplOpenGL3_NewFrame();
