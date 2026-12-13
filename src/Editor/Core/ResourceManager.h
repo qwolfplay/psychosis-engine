@@ -23,18 +23,17 @@ using AssetID = unsigned long;
 
 enum class ASSET_TYPE : uint8_t
 {
-    UNKNOWN,
-    TEXTURE,
-    FONT,
-    SOUND, };
+    TEXTURE, FONT, SOUND,
+};
 
 typedef struct AssetMetadata
 {
-    AssetID     asset_id = INVALID_ASSET_ID;
-    void*       data     = nullptr;
-    size_t      size     = 0;
-    ASSET_TYPE  type     = ASSET_TYPE::UNKNOWN;
-    std::string path     = "";
+    AssetID     asset_id    = INVALID_ASSET_ID;
+    void*       data        = nullptr;
+    size_t      file_size   = 0;
+    size_t      in_mem_size = 0;
+    ASSET_TYPE  type;
+    std::string path = "";
 };
 
 typedef struct Font
@@ -67,12 +66,12 @@ public:
     template <typename T>
     T* Get(AssetID id);
 
-    template <ASSET_TYPE type = ASSET_TYPE::UNKNOWN>
+    template <ASSET_TYPE type>
     AssetID Load(std::filesystem::path path);
 
     void Unload(AssetID assetId);
 
-    template <ASSET_TYPE type = ASSET_TYPE::UNKNOWN>
+    template <ASSET_TYPE>
     void Unload();
 };
 }
