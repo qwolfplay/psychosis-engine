@@ -6,7 +6,6 @@
 
 #pragma once
 
-#include <cstdint>
 #include <filesystem>
 #include <string>
 #include <unordered_map>
@@ -44,12 +43,16 @@ typedef struct Font
 
 class ResourceManager
 {
+    Logger m_Logger;
+
     std::unordered_map<AssetID, AssetMetadata>         m_AssetRegistry;
     std::unordered_map<std::filesystem::path, AssetID> m_AssetPathMap;
 
     std::unordered_map<AssetID, Font> m_Fonts;
 
-    Logger m_Logger;
+    AssetID m_AssetIdCounter;
+
+    AssetID getNextAssetID();
 
     template <typename T>
     std::unordered_map<AssetID, T>& storage();
@@ -57,7 +60,7 @@ class ResourceManager
 public:
     ResourceManager();
 
-    ~ResourceManager();
+    ~ResourceManager() = default;
 
     AssetID FindAssetID(const std::filesystem::path& path);
 

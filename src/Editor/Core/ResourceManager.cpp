@@ -8,10 +8,16 @@
 
 namespace Psychosis::Editor
 {
-ResourceManager::ResourceManager(): m_Logger("ResourceManager") { }
+AssetID ResourceManager::getNextAssetID() {
+    return m_AssetIdCounter++;
+}
+
+ResourceManager::ResourceManager()
+    : m_Logger("ResourceManager"),
+      m_AssetIdCounter(1) { }
 
 AssetID ResourceManager::FindAssetID(const std::filesystem::path& path) {
-    const auto iterator = m_AssetPathMap.find(path);
+    const auto iterator = m_AssetPathMap.find(path.stem().string());
 
     if (iterator == m_AssetPathMap.end()) {
         return INVALID_ASSET_ID;
@@ -47,5 +53,30 @@ Font* ResourceManager::Get<Font>(AssetID id) {
     }
 
     return &iterator->second;
+}
+
+template <>
+AssetID ResourceManager::Load<ASSET_TYPE::FONT>(std::filesystem::path path) {
+    static AssetID assetIdCounter = 1; // TODO: Replace with CRC32 or UUID
+    if (!exists(path)) {
+        m_Logger.Error(fmt::format("File {} not found", path.string()));
+        return INVALID_ASSET_ID;
+    }
+    ImFont* imFont = ImGui::GetIO().Fonts->AddFontFromFileTTF(path.string().c_str());
+
+    if (imFont == nullptr) {
+        m_Logger.Error(fmt::format("Error while loading font {}", path.string()));
+        return INVALID_ASSET_ID;
+    }
+
+    auto stem = path.stem().string();
+
+    auto retAssetID = assetIdCounter;
+
+    m_Fonts.emplace(assetIdCounter++, Font{.name = stem, .im_font = imFont});
+
+    m_Logger.Debug(fmt::format("Loaded font {} (AssetID: {})", stem, retAssetID));
+
+    return retAssetID;
 }
 }
