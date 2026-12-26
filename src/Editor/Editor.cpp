@@ -10,6 +10,7 @@
 
 #include "SDL3/SDL_opengl.h"
 #include "imgui.h"
+#include "Psychosis/Utils/Random.h"
 #include "spdlog/async.h"
 
 namespace Psychosis::Editor
@@ -50,7 +51,6 @@ void Editor::Boot() {
         throw std::runtime_error(SDL_GetError());
     }
 
-
     m_Logger->Debug("Creating OpenGL context");
     m_GlContext = SDL_GL_CreateContext(m_SdlWindow);
     if (m_GlContext == nullptr) {
@@ -78,7 +78,8 @@ void Editor::Shutdown() {
     SDL_Quit();
 }
 
-Editor::Editor() {
+Editor::Editor()
+    : m_ResourceManager({}) {
     if (s_Instance != nullptr) {
         throw std::runtime_error("Editor instace already exists!");
     }
@@ -87,12 +88,17 @@ Editor::Editor() {
     m_Logger = new Logger("Editor");
     m_Logger->MakeDefault();
 
+    // Random();
+
     Boot();
 
     assert(m_SdlWindow != nullptr);
     assert(m_GlContext != nullptr);
 
     m_UI = new UI(m_SdlWindow, m_GlContext, SDL_GetDisplayContentScale(SDL_GetPrimaryDisplay()));
+
+    m_ResourceManager.Load<ASSET_TYPE::FONT>("assets/fonts/JetBrainsMono-Regular.ttf");
+    m_ResourceManager.Load<ASSET_TYPE::FONT>("assets/fonts/Phosphor.ttf");
 
     s_Instance = this;
 }
