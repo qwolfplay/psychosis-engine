@@ -37,7 +37,7 @@ endif ()
 project(
 		"Psychosis Engine"
 		VERSION "${ENGINE_VERSION_MAJOR}.${ENGINE_VERSION_MINOR}.${ENGINE_VERSION_PATCH}"
-		LANGUAGES CXX)
+		LANGUAGES CXX C)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED TRUE)
@@ -76,6 +76,8 @@ set(IMGUI_VERSION "") # TODO
 set(IMGUI_CHECKSUM "") # TODO
 include("${CMAKE_SOURCE_DIR}/lib/imgui.cmake")
 
+include("${CMAKE_SOURCE_DIR}/lib/glad.cmake")
+
 add_library(Engine SHARED)
 add_library(Psychosis::Engine ALIAS Engine)
 
@@ -107,6 +109,7 @@ target_link_libraries(
 		Engine
 		PRIVATE spdlog::spdlog
 		PRIVATE SDL3::SDL3
+		PRIVATE glad
 )
 target_include_directories(
 		Engine
@@ -140,11 +143,25 @@ target_link_libraries(
 
 target_include_directories(
 		Editor
-
 		PRIVATE "${CMAKE_SOURCE_DIR}/src/Editor"
 )
 
 copy_assets(Editor)
+
+add_executable(TestGame)
+add_executable(Psychosis::TestGame ALIAS TestGame)
+
+set_target_properties(
+		TestGame PROPERTIES
+		OUTPUT_NAME "PsychosisTestGame"
+)
+
+file(GLOB_RECURSE TESTGAME_SOURCE_FILES "${CMAKE_SOURCE_DIR}/src/TestGame/*.cpp")
+
+target_sources(TestGame PRIVATE ${TESTGAME_SOURCE_FILES})
+
+target_link_libraries(TestGame PRIVATE Engine)
+
 
 message(STATUS "")
 message(STATUS "Psychosis Engine")
