@@ -2,11 +2,11 @@
 
 #pragma once
 
-${NAMESPACES_OPEN}
+${NAMESPACES_OPEN_CPP}
 
 class ${NAME}
 {
 
 };
 
-${NAMESPACES_CLOSE}
+${NAMESPACES_CLOSE_CPP}
