@@ -75,7 +75,7 @@ public:
     void Unload(AssetID assetId);
 
     template <ASSET_TYPE>
-    void Unload();
+    void Unload(AssetID assetId);
 };
 }
 

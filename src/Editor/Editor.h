@@ -19,7 +19,7 @@ class Editor
     static Editor* s_Instance;
     Logger*        m_Logger;
 
-    ResourceManager m_ResourceManager;
+    ResourceManager* m_ResourceManager;
 
     SDL_Window*   m_SdlWindow = nullptr;
     SDL_GLContext m_GlContext = nullptr;
@@ -31,7 +31,6 @@ class Editor
     void Boot();
 
     void Shutdown();
-
 public:
     Editor();
 

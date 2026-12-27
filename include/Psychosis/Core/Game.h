@@ -15,6 +15,8 @@ public:
 
     Game(Game&) = delete;
 
+    void Run();
+
     void operator=(const Game&) = delete;
 
     static Game* GetInstance();

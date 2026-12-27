@@ -78,8 +78,7 @@ void Editor::Shutdown() {
     SDL_Quit();
 }
 
-Editor::Editor()
-    : m_ResourceManager({}) {
+Editor::Editor() {
     if (s_Instance != nullptr) {
         throw std::runtime_error("Editor instace already exists!");
     }
@@ -87,6 +86,8 @@ Editor::Editor()
     spdlog::init_thread_pool(10240, 2);
     m_Logger = new Logger("Editor");
     m_Logger->MakeDefault();
+
+    m_ResourceManager = new ResourceManager();
 
     // Random();
 
@@ -97,8 +98,8 @@ Editor::Editor()
 
     m_UI = new UI(m_SdlWindow, m_GlContext, SDL_GetDisplayContentScale(SDL_GetPrimaryDisplay()));
 
-    m_ResourceManager.Load<ASSET_TYPE::FONT>("assets/fonts/JetBrainsMono-Regular.ttf");
-    m_ResourceManager.Load<ASSET_TYPE::FONT>("assets/fonts/Phosphor.ttf");
+    m_ResourceManager->Load<ASSET_TYPE::FONT>("assets/fonts/JetBrainsMono-Regular.ttf");
+    m_ResourceManager->Load<ASSET_TYPE::FONT>("assets/fonts/Phosphor.ttf");
 
     s_Instance = this;
 }
